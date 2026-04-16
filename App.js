@@ -28,72 +28,199 @@ const STORIES = [
     nodes: {
       start: {
         type: 'narrative',
-        text: 'Системный сбой. Уровень 4 инициировал протокол удаления данных. Ваше цифровое тело начинает мерцать...',
+        text: 'Системный сбой. Уровень 4 инициировал протокол удаления данных. Ваше цифровое тело мерцать...',
         next: 'choice1'
       },
       choice1: {
         type: 'choice',
-        text: 'Перед вами два портала передачи данных. Один ведет в зашифрованный архив, другой — к шлюзу обслуживания.',
+        text: 'Перед вами два портала. Один ведет в архив, другой — к шлюзу обслуживания.',
         time: 12,
-        scene: require('./assets/images/cyber_scene.png'), 
+        scene: require('./assets/images/cyber_archive.png'), 
         choices: [
-          { text: 'В зашифрованный архив', next: 'archive_nar' },
-          { text: 'К шлюзу обслуживания', next: 'vent_nar' }
+          { text: 'В архив', next: 'archive_nar' },
+          { text: 'К шлюзу', next: 'vent_nar' }
         ]
       },
       archive_nar: {
         type: 'narrative',
-        text: 'Архив темен и полон забытых фрагментов кода. Вы чувствуете, как время замедляется. Здесь безопасно... пока.',
-        next: 'archive_choice'
-      },
-      archive_choice: {
-        type: 'choice',
-        text: 'Вы находите терминал администратора. Можно попытаться взломать его или искать выход.',
-        time: 8,
-        choices: [
-          { text: 'Взломать терминал', next: 'ending_bad_hack' },
-          { text: 'Искать выход', next: 'portal_nar' }
-        ]
+        text: 'Архив полон забытых фрагментов кода. Здесь безопасно... пока.',
+        next: 'portal_choice'
       },
       vent_nar: {
         type: 'narrative',
-        text: 'Шлюз обслуживания узок. Вы скользите сквозь потоки данных, избегая охранных дронов. Ядро близко.',
-        next: 'portal_nar'
-      },
-      portal_nar: {
-        type: 'narrative',
-        text: 'Вы добрались до ядра системы. Последний стабильный портал перед вами, но он нестабилен.',
+        text: 'Шлюз обслуживания узок. Вы скользите сквозь потоки данных.',
+        scene: require('./assets/images/cyber_vent.png'),
         next: 'portal_choice'
       },
       portal_choice: {
         type: 'choice',
-        text: 'Прыгнуть прямо сейчас или попытаться стабилизировать поток?',
-        time: 5,
+        text: 'Вы у ядра. Прыгнуть в портал или стабилизировать его?',
+        time: 7,
+        scene: require('./assets/images/cyber_core.png'),
         choices: [
           { text: 'Прыгнуть!', next: 'ending_win' },
           { text: 'Стабилизировать', next: 'ending_god' }
         ]
       },
-      ending_bad_hack: { type: 'ending', text: 'Защита терминала оказалась сильнее. Ваше сознание стерто. [Плохая концовка]', title: 'Стирание' },
-      ending_win: { type: 'ending', text: 'Вы вырвались в реальный мир. Свобода! [Хорошая концовка]', title: 'Свобода' },
-      ending_god: { type: 'ending', text: 'Вы слились с ядром. Вы — новая система. [Секретная концовка]', title: 'Вознесение' },
+      ending_win: { type: 'ending', text: 'Вы вырвались в реальный мир. [Хорошая концовка]', title: 'Свобода' },
+      ending_god: { type: 'ending', text: 'Вы слились с ядром и стали ИИ. [Секретная концовка]', title: 'Вознесение' },
     }
   },
   {
     id: 'story_2',
-    title: 'gsagdsgasgasd',
-    description: 'agdsgsadgasdgsad.',
-    cover: require('./assets/icon.png'),
+    title: 'Станция "Зарион"',
+    description: 'Космический хоррор. Вы один на дрейфующей станции.',
+    cover: require('./assets/images/space_cover.png'),
     startNode: 'start',
     nodes: {
       start: {
-        type: 'ending',
-        text: 'В разработке...',
-        title: 'Скоро'
-      }
+        type: 'narrative',
+        text: 'Свет мигает. Кислорода осталось на час. Нужно найти причину поломки.',
+        next: 'hallway'
+      },
+      hallway: {
+        type: 'choice',
+        text: 'Куда отправимся в первую очередь?',
+        time: 15,
+        choices: [
+          { text: 'В реакторную', next: 'reactor' },
+          { text: 'На мостик', next: 'bridge' }
+        ]
+      },
+      reactor: {
+        type: 'choice',
+        text: 'Реактор перегрет! Нужно охладить его вручную.',
+        time: 5,
+        scene: require('./assets/images/space_reactor.png'),
+        choices: [
+          { text: 'Рискнуть', next: 'ending_hero' },
+          { text: 'Уйти', next: 'ending_boom' }
+        ]
+      },
+      bridge: {
+        type: 'narrative',
+        text: 'На мостике вы видите сигнал от спасателей. Но что-то шуршит за спиной...',
+        scene: require('./assets/images/space_bridge.png'),
+        next: 'ending_rescue'
+      },
+      ending_hero: { type: 'ending', text: 'Вы спасли станцию, но получили облучение. [Героическая концовка]', title: 'Герой' },
+      ending_boom: { type: 'ending', text: 'Станция взорвалась. [Плохая концовка]', title: 'Пепел' },
+      ending_rescue: { type: 'ending', text: 'Вас эвакуировали за мгновение до беды. [Нейтральная концовка]', title: 'Спасенный' }
+    }
+  },
+  {
+    id: 'story_3',
+    title: 'Проклятый особняк',
+    description: 'Мистический квест в заброшенном доме.',
+    cover: require('./assets/images/mansion_cover.png'),
+    startNode: 'start',
+    nodes: {
+      start: {
+        type: 'narrative',
+        text: 'Дверь захлопнулась. В холле пахнет сыростью и старыми книгами.',
+        scene: require('./assets/images/mansion_hall.png'),
+        next: 'search'
+      },
+      search: {
+        type: 'choice',
+        text: 'Вы слышите шепот из подвала и видите свет наверху.',
+        time: 15,
+        choices: [
+          { text: 'В подвал', next: 'basement' },
+          { text: 'Наверх', next: 'ending_ghost' }
+        ]
+      },
+      basement: {
+        type: 'choice',
+        text: 'Тут стоит зеркало. Силуэт внутри манит вас.',
+        scene: require('./assets/images/mansion_mirror.png'),
+        time: 8,
+        choices: [
+          { text: 'Разбить зеркало', next: 'ending_break' },
+          { text: 'Коснуться', next: 'ending_trapped' }
+        ]
+      },
+      ending_break: { type: 'ending', text: 'Проклятие разрушено. Вы свободны. [Хорошая концовка]', title: 'Победа' },
+      ending_trapped: { type: 'ending', text: 'Ваша душа теперь по ту сторону зеркала. [Плохая концовка]', title: 'Отражение' },
+      ending_ghost: { type: 'ending', text: 'Вы встретили призрака и стали одним из них. [Нейтральная концовка]', title: 'Тень' }
+    }
+  },
+  {
+    id: 'story_4',
+    title: 'Затерянный остров',
+    description: 'Выживание среди джунглей и древних тайн.',
+    cover: require('./assets/images/island_cover.png'),
+    startNode: 'start',
+    nodes: {
+      start: {
+        type: 'choice',
+        text: 'Вы на берегу. Идти вглубь леса или построить плот?',
+        time: 20,
+        choices: [
+          { text: 'В джунгли', next: 'jungle' },
+          { text: 'Строить плот', next: 'ending_sea' }
+        ]
+      },
+      jungle: {
+        type: 'narrative',
+        text: 'Вы нашли древний храм, заросший лианами.',
+        scene: require('./assets/images/island_jungle.png'),
+        next: 'temple'
+      },
+      temple: {
+        type: 'choice',
+        text: 'Внутри храма золотой идол. Взять его?',
+        scene: require('./assets/images/island_temple.png'),
+        time: 10,
+        choices: [
+          { text: 'Взять золото', next: 'ending_trap' },
+          { text: 'Оставить', next: 'ending_village' }
+        ]
+      },
+      ending_sea: { type: 'ending', text: 'Плот развалился в океане. [Плохая концовка]', title: 'Потоп' },
+      ending_trap: { type: 'ending', text: 'Сработала ловушка предков. [Плохая концовка]', title: 'Жадность' },
+      ending_village: { type: 'ending', text: 'Вы нашли племя, которое помогло вам. [Хорошая концовка]', title: 'Дом' }
+    }
+  },
+  {
+    id: 'story_5',
+    title: 'Ночной детектив',
+    description: 'Раскройте дело о пропавшем бриллианте.',
+    cover: require('./assets/images/noir_cover.png'),
+    startNode: 'start',
+    nodes: {
+      start: {
+        type: 'narrative',
+        text: 'В ваш офис зашла дама в вуали. Дело пахнет порохом.',
+        scene: require('./assets/images/noir_office.png'),
+        next: 'investigate'
+      },
+      investigate: {
+        type: 'choice',
+        text: 'С чего начнем расследование?',
+        time: 15,
+        choices: [
+          { text: 'Допросить бармена', next: 'ending_truth' },
+          { text: 'Слежка на улице', next: 'street' }
+        ]
+      },
+      street: {
+        type: 'choice',
+        text: 'Вас заметили! Погоня в темном переулке.',
+        scene: require('./assets/images/noir_street.png'),
+        time: 6,
+        choices: [
+          { text: 'Стрелять', next: 'ending_jail' },
+          { text: 'Скрыться', next: 'ending_lost' }
+        ]
+      },
+      ending_truth: { type: 'ending', text: 'Бармен всё рассказал. Преступник пойман. [Хорошая концовка]', title: 'Правосудие' },
+      ending_jail: { type: 'ending', text: 'Превышение самообороны. Лишение лицензии. [Плохая концовка]', title: 'За решеткой' },
+      ending_lost: { type: 'ending', text: 'Преступник ушел, дело закрыто. [Нейтральная концовка]', title: 'Тупик' }
     }
   }
 ];
+
 
 const MyDarkTheme = {
   ...DarkTheme,
@@ -106,7 +233,6 @@ const MyDarkTheme = {
     primary: '#7c3aed'
   }
 };
-
 
 function HomeScreen({ navigation }) {
   const [progress, setProgress] = useState({});
@@ -131,8 +257,7 @@ function HomeScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Библиотека Историй</Text>
-
+      <Text style={styles.title}>Библиотека</Text>
       <FlatList
         data={STORIES}
         keyExtractor={item => item.id}
@@ -140,20 +265,14 @@ function HomeScreen({ navigation }) {
         contentContainerStyle={styles.listContent}
         renderItem={({ item }) => {
           const hasProgress = progress[item.id] && progress[item.id] !== 'start';
-          
           return (
             <TouchableOpacity style={styles.card} activeOpacity={0.8} onPress={() => openStory(item)}>
               <Image source={item.cover} style={styles.cardCover} />
               <View style={styles.cardContent}>
-                <Text style={styles.cardTitle} numberOfLines={2}>{item.title}</Text>
-                <Text style={styles.cardDescription} numberOfLines={3}>{item.description}</Text>
-                
-                <View style={styles.actionsRow}>
-                  <View style={styles.mainButton}>
-                    <Text style={styles.mainButtonText}>
-                      {hasProgress ? 'Продолжить' : 'Начать'}
-                    </Text>
-                  </View>
+                <Text style={styles.cardTitle}>{item.title}</Text>
+                <Text style={styles.cardDescription} numberOfLines={2}>{item.description}</Text>
+                <View style={styles.mainButton}>
+                  <Text style={styles.mainButtonText}>{hasProgress ? 'Продолжить' : 'Начать'}</Text>
                 </View>
               </View>
             </TouchableOpacity>
@@ -166,7 +285,6 @@ function HomeScreen({ navigation }) {
 
 function StoryScreen({ route, navigation }) {
   const { story, savedNode } = route.params;
-  
   const [currentNodeId, setCurrentNodeId] = useState(savedNode || story.startNode);
   const currentNode = story.nodes[currentNodeId];
   
@@ -183,11 +301,7 @@ function StoryScreen({ route, navigation }) {
     fadeAnim.setValue(0);
     timerAnim.setValue(1);
 
-    Animated.timing(fadeAnim, {
-      toValue: 1,
-      duration: 800,
-      useNativeDriver: true,
-    }).start();
+    Animated.timing(fadeAnim, { toValue: 1, duration: 600, useNativeDriver: true }).start();
 
     if (currentNode.type === 'choice' && currentNode.time) {
       Animated.timing(timerAnim, {
@@ -195,9 +309,7 @@ function StoryScreen({ route, navigation }) {
         duration: currentNode.time * 1000,
         useNativeDriver: false,
       }).start(({ finished }) => {
-        if (finished) {
-          handleChoice(currentNode.choices[0].next);
-        }
+        if (finished) handleChoice(currentNode.choices[0].next);
       });
     }
   }, [currentNodeId]);
@@ -224,17 +336,9 @@ function StoryScreen({ route, navigation }) {
 
   const handleChoice = (nextNodeId) => {
     timerAnim.stopAnimation();
-    Animated.timing(fadeAnim, {
-      toValue: 0,
-      duration: 400,
-      useNativeDriver: true,
-    }).start(() => {
+    Animated.timing(fadeAnim, { toValue: 0, duration: 300, useNativeDriver: true }).start(() => {
       setCurrentNodeId(nextNodeId);
     });
-  };
-
-  const handleNarrativeContinue = () => {
-    handleChoice(currentNode.next);
   };
 
   const panResponder = useRef(
@@ -242,58 +346,14 @@ function StoryScreen({ route, navigation }) {
       onStartShouldSetPanResponder: () => true,
       onPanResponderRelease: (evt, gestureState) => {
         if (currentNode.type !== 'choice') return;
-        
-        if (gestureState.dx > SCREEN_WIDTH * 0.25 && currentNode.choices.length > 1) {
-          handleChoice(currentNode.choices[1].next);
-        } 
-        else if (gestureState.dx < -SCREEN_WIDTH * 0.25) {
-          handleChoice(currentNode.choices[0].next);
-        }
+        if (gestureState.dx > SCREEN_WIDTH * 0.2) handleChoice(currentNode.choices[1]?.next || currentNode.choices[0].next);
+        else if (gestureState.dx < -SCREEN_WIDTH * 0.2) handleChoice(currentNode.choices[0].next);
       },
     })
   ).current;
 
-  const renderActionArea = () => {
-    switch (currentNode.type) {
-      case 'narrative':
-        return (
-          <TouchableOpacity style={styles.continueButton} onPress={handleNarrativeContinue}>
-            <Text style={styles.continueButtonText}>Продолжить</Text>
-          </TouchableOpacity>
-        );
-      case 'choice':
-        return (
-          <View style={styles.choicesContainer}>
-            <Text style={styles.swipeHint}>Свайп для выбора</Text>
-            {currentNode.choices.map((choice, index) => (
-              <TouchableOpacity
-                key={index}
-                style={styles.choiceButton}
-                onPress={() => handleChoice(choice.next)}
-              >
-                <Text style={styles.choiceText}>{choice.text}</Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-        );
-      case 'ending':
-        return (
-          <View style={styles.choicesContainer}>
-            <Text style={styles.endingTitle}>Концовка: {currentNode.title}</Text>
-            <TouchableOpacity style={styles.endingButton} onPress={() => navigation.goBack()}>
-              <Text style={styles.endingButtonText}>Вернуться к историям</Text>
-            </TouchableOpacity>
-          </View>
-        );
-    }
-  };
-
-  const sceneSource = currentNode.scene ? currentNode.scene : story.cover;
-  
-  const timerWidth = timerAnim.interpolate({
-    inputRange: [0, 1],
-    outputRange: ['0%', '100%']
-  });
+  const sceneSource = currentNode.scene || story.cover;
+  const timerWidth = timerAnim.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] });
 
   return (
     <View style={styles.storyContainer} {...panResponder.panHandlers}>
@@ -302,18 +362,37 @@ function StoryScreen({ route, navigation }) {
           <Animated.View style={[styles.timerBar, { width: timerWidth }]} />
         </View>
       )}
-
       <Animated.View style={[styles.storyCard, { opacity: fadeAnim }]}>
         <Image source={sceneSource} style={styles.sceneImage} />
         <View style={styles.sceneGradient} />
-        
         <View style={styles.sceneContent}>
           <Text style={styles.sceneText}>{currentNode.text}</Text>
         </View>
       </Animated.View>
-
       <View style={styles.controlsArea}>
-        {renderActionArea()}
+        {currentNode.type === 'narrative' && (
+          <TouchableOpacity style={styles.continueButton} onPress={() => handleChoice(currentNode.next)}>
+            <Text style={styles.continueButtonText}>Далее</Text>
+          </TouchableOpacity>
+        )}
+        {currentNode.type === 'choice' && (
+          <View style={styles.choicesContainer}>
+            <Text style={styles.swipeHint}>Свайп влево/вправо для выбора</Text>
+            {currentNode.choices.map((c, i) => (
+              <TouchableOpacity key={i} style={styles.choiceButton} onPress={() => handleChoice(c.next)}>
+                <Text style={styles.choiceText}>{c.text}</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        )}
+        {currentNode.type === 'ending' && (
+          <View style={styles.choicesContainer}>
+            <Text style={styles.endingTitle}>{currentNode.title}</Text>
+            <TouchableOpacity style={styles.endingButton} onPress={() => navigation.goBack()}>
+              <Text style={styles.endingButtonText}>В меню</Text>
+            </TouchableOpacity>
+          </View>
+        )}
       </View>
     </View>
   );
@@ -322,57 +401,40 @@ function StoryScreen({ route, navigation }) {
 export default function App() {
   return (
     <NavigationContainer theme={MyDarkTheme}>
-      <Stack.Navigator
-        screenOptions={{
-          headerStyle: { backgroundColor: '#0b1220' },
-          headerTintColor: '#f9fafb',
-          headerTitleStyle: { fontWeight: '700' },
-          headerShadowVisible: false,
-          contentStyle: { backgroundColor: '#0b0f1a' }
-        }}
-      >
-        <Stack.Screen name="Home" component={HomeScreen} options={{ title: 'Stories' }} />
-        <Stack.Screen 
-          name="StoryScreen" 
-          component={StoryScreen} 
-          options={({ route }) => ({ title: route.params.story.title })} 
-        />
+      <Stack.Navigator screenOptions={{ headerStyle: { backgroundColor: '#0b1220' }, headerTintColor: '#fff' }}>
+        <Stack.Screen name="Home" component={HomeScreen} options={{ title: 'Истории' }} />
+        <Stack.Screen name="StoryScreen" component={StoryScreen} options={({ route }) => ({ title: route.params.story.title })} />
       </Stack.Navigator>
     </NavigationContainer>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 16, backgroundColor: '#0b0f1a' },
-  storyContainer: { flex: 1, backgroundColor: '#0b0f1a' },
-  title: { fontSize: 32, fontWeight: '800', color: '#f9fafb', marginTop: 16 },
-  subtitle: { fontSize: 16, color: '#94a3b8', marginBottom: 24 },
+  container: { flex: 1, padding: 16 },
+  storyContainer: { flex: 1 },
+  title: { fontSize: 28, fontWeight: 'bold', color: '#fff', marginBottom: 16 },
   listContent: { paddingBottom: 20 },
-  card: { flexDirection: 'row', backgroundColor: '#111827', borderRadius: 20, marginBottom: 16, padding: 12, borderWidth: 1, borderColor: '#1f2937' },
-  cardCover: { width: 90, height: 130, borderRadius: 16 },
-  cardContent: { flex: 1, marginLeft: 16, justifyContent: 'space-between' },
-  cardTitle: { fontSize: 18, fontWeight: '800', color: '#f9fafb' },
-  cardDescription: { fontSize: 13, color: '#cbd5e1', lineHeight: 18, marginVertical: 6 },
-  actionsRow: { flexDirection: 'row' },
-  mainButton: { backgroundColor: '#7c3aed', paddingVertical: 8, paddingHorizontal: 16, borderRadius: 10 },
-  mainButtonText: { color: '#fff', fontWeight: '700', fontSize: 13 },
-  
-  storyCard: { flex: 3, overflow: 'hidden', position: 'relative' },
-  timerContainer: { height: 6, backgroundColor: '#1f2937', position: 'absolute', top: 0, left: 0, right: 0, zIndex: 10 },
+  card: { flexDirection: 'row', backgroundColor: '#111827', borderRadius: 16, marginBottom: 12, padding: 10 },
+  cardCover: { width: 80, height: 110, borderRadius: 12 },
+  cardContent: { flex: 1, marginLeft: 12, justifyContent: 'center' },
+  cardTitle: { fontSize: 18, fontWeight: 'bold', color: '#fff' },
+  cardDescription: { fontSize: 12, color: '#94a3b8', marginVertical: 4 },
+  mainButton: { backgroundColor: '#7c3aed', alignSelf: 'flex-start', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8 },
+  mainButtonText: { color: '#fff', fontSize: 12, fontWeight: 'bold' },
+  storyCard: { flex: 3 },
+  sceneImage: { width: '100%', height: '100%' },
+  sceneGradient: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(0,0,0,0.5)' },
+  sceneContent: { ...StyleSheet.absoluteFillObject, padding: 20, justifyContent: 'center' },
+  sceneText: { color: '#fff', fontSize: 20, textAlign: 'center', lineHeight: 28 },
+  timerContainer: { height: 4, backgroundColor: '#334155' },
   timerBar: { height: '100%', backgroundColor: '#ef4444' },
-  sceneImage: { width: '100%', height: '100%', resizeMode: 'cover' },
-  sceneGradient: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(11, 15, 26, 0.7)' },
-  sceneContent: { ...StyleSheet.absoluteFillObject, padding: 24, justifyContent: 'center', alignItems: 'center' },
-  sceneText: { fontSize: 22, lineHeight: 32, color: '#f9fafb', fontWeight: '600', textAlign: 'center' },
-  
-  controlsArea: { flex: 1.5, backgroundColor: '#0b0f1a', borderTopWidth: 1, borderColor: '#1f2937', justifyContent: 'center', padding: 20 },
-  continueButton: { backgroundColor: '#7c3aed', paddingVertical: 18, borderRadius: 16, alignItems: 'center' },
-  continueButtonText: { color: '#ffffff', fontWeight: '800', fontSize: 17 },
-  choicesContainer: { alignItems: 'stretch' },
-  swipeHint: { textAlign: 'center', color: '#64748b', fontSize: 12, marginBottom: 16, textTransform: 'uppercase' },
-  choiceButton: { backgroundColor: '#1e293b', paddingVertical: 16, paddingHorizontal: 20, borderRadius: 12, marginBottom: 10, borderWidth: 1, borderColor: '#334155' },
-  choiceText: { color: '#e2e8f0', fontSize: 15, fontWeight: '600' },
-  endingTitle: { color: '#f59e0b', fontSize: 18, fontWeight: '800', textAlign: 'center', marginBottom: 20 },
-  endingButton: { backgroundColor: '#1f2937', paddingVertical: 16, borderRadius: 12, alignItems: 'center' },
-  endingButtonText: { color: '#cbd5e1', fontWeight: '700', fontSize: 15 }
+  controlsArea: { flex: 1, padding: 20, justifyContent: 'center', backgroundColor: '#0b0f1a' },
+  continueButton: { backgroundColor: '#7c3aed', padding: 16, borderRadius: 12, alignItems: 'center' },
+  continueButtonText: { color: '#fff', fontWeight: 'bold' },
+  choiceButton: { backgroundColor: '#1e293b', padding: 14, borderRadius: 10, marginBottom: 8, borderWidth: 1, borderColor: '#334155' },
+  choiceText: { color: '#fff', textAlign: 'center' },
+  swipeHint: { color: '#64748b', fontSize: 10, textAlign: 'center', marginBottom: 10, textTransform: 'uppercase' },
+  endingTitle: { color: '#f59e0b', fontSize: 22, fontWeight: 'bold', textAlign: 'center', marginBottom: 15 },
+  endingButton: { backgroundColor: '#334155', padding: 14, borderRadius: 10, alignItems: 'center' },
+  endingButtonText: { color: '#fff' }
 });
